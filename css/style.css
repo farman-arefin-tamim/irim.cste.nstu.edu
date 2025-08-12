@@ -1,0 +1,71 @@
+/* --- Base + variables --- */
+:root{
+  --navy:#083c6b;
+  --light:#f7fbfc;
+  --muted:#6b7a8a;
+  --accent:#2b9acb;
+  --card:#ffffff;
+  --container:1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:#1f2937;background:var(--light);}
+
+/* container */
+.container{max-width:var(--container);margin:0 auto;padding:18px;}
+
+/* Header / banner */
+.site-header{background:var(--navy);color:#fff}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 10px;}
+.title-block h1{margin:0;font-size:20px;letter-spacing:0.2px}
+.title-block .subtitle{margin:4px 0 0;color:rgba(255,255,255,0.85);font-size:13px}
+
+/* nav */
+.main-nav{display:flex;gap:12px;align-items:center}
+.main-nav .nav-link{color:rgba(255,255,255,0.95);text-decoration:none;padding:8px 10px;border-radius:4px;font-weight:600;font-size:14px}
+.main-nav .nav-link.active, .main-nav .nav-link:hover{background:rgba(255,255,255,0.06)}
+
+/* layout: two columns */
+.layout{display:flex;gap:24px;padding:22px 0}
+.main-left{flex:1;min-width:280px}
+.side-right{width:320px;flex-shrink:0}
+
+/* hero image */
+.hero-img{width:100%;height:auto;border-radius:6px;box-shadow:0 6px 18px rgba(8,60,107,0.08);margin-bottom:16px}
+
+/* cards on right */
+.card{background:var(--card);padding:14px;border-radius:6px;box-shadow:0 4px 10px rgba(10,25,41,0.05);margin-bottom:16px}
+.card h4{margin:0 0 10px;font-size:15px}
+.mini-team{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.mini-team li{display:flex;gap:10px;align-items:center}
+.mini-team img{width:46px;height:46px;border-radius:6px;object-fit:cover}
+.mini-team span{font-size:14px}
+
+/* docs list small */
+.mini-docs{list-style:none;margin:0;padding:0}
+.mini-docs a{text-decoration:none;color:var(--navy);font-weight:600;display:block;padding:6px 0}
+
+/* tiny button */
+.btn{display:inline-block;background:var(--navy);color:#fff;padding:8px 12px;border-radius:5px;text-decoration:none;font-weight:600;margin-top:8px}
+
+/* single-column pages */
+.single-column{padding:28px 0}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.team-card{background:var(--card);padding:16px;border-radius:6px;text-align:center;box-shadow:0 6px 16px rgba(8,60,107,0.06)}
+.team-card img{width:100%;height:200px;object-fit:cover;border-radius:6px;margin-bottom:10px}
+.doc-item{display:flex;gap:14px;padding:12px;background:var(--card);border-radius:6px;margin-bottom:12px;align-items:center}
+.doc-thumb img{width:84px;height:84px;object-fit:cover;border-radius:4px}
+.doc-meta h3{margin:0 0 8px;font-size:16px}
+
+/* footer */
+.site-footer{background:#f4f6f8;padding:12px 0;margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+
+/* small screens: stack layout and narrow sidebar below content */
+@media (max-width:980px){
+  .layout{flex-direction:column}
+  .side-right{width:100%}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:6px}
+  .title-block .subtitle{display:none}
+  .main-nav{width:100%;gap:8px;justify-content:flex-start;flex-wrap:wrap}
+}
